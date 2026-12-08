@@ -37,6 +37,9 @@ POSTS = [
 ]
 
 NAV_LINKS = [("/shop/","Shop"),("/our-story/","Our story"),("/blog/","Journal"),("/contact-us/","Contact"),("/wishlist/","Saved"),("/cart/","Bag"),("/#builder","Wholesale")]
+LOADER_HEAD = '<script src="/page-loader.js"></script><link rel="stylesheet" href="/page-loader.css">'
+LOADER_MARKUP = '<div class="page-loader" hidden aria-hidden="true"><span class="page-loader-mark">e</span></div>'
+
 WORDMARK = '<a class="wordmark" href="/" aria-label="ReelFruit home"><span>reel</span>fruit<span class="seed">.</span></a>'
 
 def navigation(active=""):
@@ -64,9 +67,10 @@ def page(path, title, content, active=""):
     template = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9e9"><title>{escape(title)} · ReelFruit</title>
+{LOADER_HEAD}
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/store.css">
 <script src="/mobile-nav.js" defer></script><script src="/catalog-data.js" defer></script><script src="/store.js" defer></script>
-</head><body>{navigation(active)}
+</head><body>{LOADER_MARKUP}{navigation(active)}
 <main id="content" class="store-body">{content}</main>{FOOTER}</body></html>
 '''
     (directory / "index.html").write_text(template)
@@ -183,6 +187,10 @@ data = {slug:{"name":name,"price":price,"image":image_path(slug,key)} for slug,n
 (ROOT/"catalog-data.js").write_text("const reelFruitCatalog = "+json.dumps(data,ensure_ascii=False)+";\n")
 home = ROOT/"index.html"
 html=home.read_text()
+if 'src="/page-loader.js"' not in html:
+    html=html.replace('<link rel="stylesheet" href="styles.css">', LOADER_HEAD + '\n<link rel="stylesheet" href="styles.css">', 1)
+if 'class="page-loader"' not in html:
+    html=html.replace('<body id="top">', '<body id="top">\n' + LOADER_MARKUP, 1)
 if 'href="store.css"' not in html:
     html=html.replace('<link rel="stylesheet" href="styles.css">','<link rel="stylesheet" href="styles.css">\n<link rel="stylesheet" href="store.css">')
 if 'src="/mobile-nav.js"' not in html:
