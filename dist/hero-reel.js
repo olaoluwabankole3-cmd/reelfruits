@@ -9,11 +9,9 @@
   // Each filmstrip crosses the entire hero on its own heading.
   const strips = [
     [-26, -.96, .6, .28], [-17, -.70, 2.7, .34], [-31, -.35, 4.6, .35],
-    [-13, -.08, 1.4, .32], [-25, .24, 5.8, .30], [-19, .49, 3.7, .34],
-    [-37, .75, 5.1, .30], [-20, 1, .9, .34],
+    [-13, -.08, 1.4, .32], [-25, .24, 5.8, .30], [-37, .75, 5.1, .30],
     [31, -.84, 3.5, .29], [48, -.56, 2.1, .34], [27, -.25, 4.2, .34],
-    [38, .04, .2, .38], [24, .38, 1.8, .30], [34, .70, 5.4, .36],
-    [64, -.72, 5.1, .27], [69, .56, 2.4, .29],
+    [38, .04, .2, .38], [24, .38, 1.8, .30], [69, .56, 2.4, .29],
   ].map(([angle, offset, phase, opacity], index) => ({
     angle: angle * Math.PI / 180,
     offset, phase, opacity, index,
@@ -39,17 +37,19 @@
     const span = Math.hypot(width, height) * .70 + 150;
     const reach = Math.min(220, width * .39);
     const scale = Math.min(width, height);
+    const compact = width <= 620;
     const samples = Math.ceil(span * 2 / 16);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     let count = 0;
     for (const strip of strips) {
+      if (compact && strip.index % 3 === 1) continue;
       const directionX = Math.cos(strip.angle);
       const directionY = Math.sin(strip.angle);
       const crossX = -directionY;
       const crossY = directionX;
       const edge = (Math.abs(crossX) * width + Math.abs(crossY) * height) / 2;
-      const halfWidth = Math.max(11, Math.min(25, scale * (.020 + (strip.index % 4) * .004)));
+      const halfWidth = Math.max(23, Math.min(46, scale * (.043 + (strip.index % 4) * .006)));
       const wave = Math.min(154, scale * (.108 + strip.index % 3 * .033));
       const originX = width / 2 + crossX * edge * strip.offset;
       const originY = height / 2 + crossY * edge * strip.offset;
@@ -72,12 +72,12 @@
         const slope = wave / wavelength * (Math.cos(cycle) - Math.sin(cycle * 1.8 + strip.phase) * .324);
         const invLength = 1 / Math.hypot(1, slope);
         const twist = Math.cos(cycle * 1.28 + strip.phase);
-        const projectedWidth = halfWidth * (.44 + .56 * Math.abs(twist)) * (1 + near * .17);
+        const projectedWidth = halfWidth * (.57 + .43 * Math.abs(twist)) * (1 + near * .17);
         const acrossX = (crossX - directionX * slope) * invLength * projectedWidth;
         const acrossY = (crossY - directionY * slope) * invLength * projectedWidth;
         const depth = Math.cos(cycle + strip.phase) * .54 - near * .18;
-        const opacity = (strip.opacity + near * .35) * (.68 + .32 * Math.abs(twist));
-        const slide = along / repeat + strip.phase - time * (.29 + strip.index % 3 * .032);
+        const opacity = (strip.opacity + .13 + near * .24) * (.76 + .24 * Math.abs(twist));
+        const slide = along / repeat + strip.phase - time * (.19 + strip.index % 3 * .022);
         const point = { x: centerX, y: centerY, acrossX, acrossY, depth, opacity, slide };
 
         if (previous && centerX > -85 && centerX < width + 85 &&
