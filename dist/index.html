@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build your first ReelFruit assortment and preview a wholesale quote request in this independent Apex Sync concept.">
+<meta name="theme-color" content="#fff9e9">
+<title>Build your first shelf · ReelFruit</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="store.css">
+<script src="shelf.js" defer></script>
+<script src="hero-reel.js" defer></script>
+<script src="fruit-motion.js" defer></script>
+<script src="/mobile-nav.js" defer></script>
+</head>
+<body id="top">
+<header class="nav store-nav"><a class="wordmark" href="/" aria-label="ReelFruit home"><span>reel</span>fruit<span class="seed">.</span></a><button class="film-menu" type="button" aria-expanded="false" aria-controls="reel-navigation" hidden><span class="film-menu-icon" aria-hidden="true"><i></i><i></i></span><span class="film-menu-label">Menu</span></button><nav id="reel-navigation" aria-label="Main navigation"><a href="/shop/">Shop</a><a href="/our-story/">Our story</a><a href="/blog/">Journal</a><a href="/contact-us/">Contact</a><a href="/wishlist/">Saved</a><a href="/cart/">Bag</a><a href="/#builder">Wholesale</a></nav></header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="reel-field" width="960" height="640" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow">ReelFruit wholesale</p>
+      <h1 id="hero-title">Tropical fruit.<br><em>Shelf ready.</em></h1>
+      <p class="hero-description">Stock your shop with dried mango, pineapple, and coconut. Make your first assortment your own.</p>
+      <div class="hero-actions"><a class="button light" href="#builder">Build my shelf</a><a class="hero-story" href="#range">Follow the fruit journey</a></div>
+    </div>
+    <button id="hero-reel-toggle" class="reel-toggle" type="button" aria-label="Play background animation" title="Play background animation" hidden><span aria-hidden="true"></span></button>
+  </section>
+  <nav aria-label="Fruit categories" class="fruit-frames">
+    <a class="fruit-frame" href="#mango"><span class="fruit-frame-inner"><img src="/assets/mango-frame.webp" alt="" loading="lazy" decoding="async"><span>Mango</span></span></a>
+    <a class="fruit-frame" href="#pineapple"><span class="fruit-frame-inner"><img src="/assets/pineapple-frame.webp" alt="" loading="lazy" decoding="async"><span>Pineapple</span></span></a>
+    <a class="fruit-frame" href="#coconut"><span class="fruit-frame-inner"><img src="/assets/coconut-frame.webp" alt="" loading="lazy" decoding="async"><span>Coconut</span></span></a>
+  </nav>
+  <section class="fruit-story" id="range" aria-labelledby="range-title">
+    <div class="story-scene">
+      <div class="story-header">
+        <div><p class="eyebrow">From fruit to shelf</p><h2 id="range-title">The fruit<br> journey.</h2></div>
+        <a class="story-skip" href="#builder">Skip to shelf builder</a>
+      </div>
+      <figure class="story-figure">
+        <canvas id="fruit-canvas" aria-label="Mango, pineapple and coconut become dried snacks, fill their pouches, and join five more ReelFruit packs in a spinning circle." role="img"></canvas>
+        <div class="story-fallback">
+          <img src="/assets/mango.webp" alt="Gently dried mango" loading="lazy">
+          <img src="/assets/pineapple.webp" alt="Gently dried pineapple" loading="lazy">
+          <img src="/assets/coconut.webp" alt="Unsweetened coconut chips" loading="lazy">
+          <img src="/assets/range/fruit-and-nut-mix.webp" alt="Fruit and nut mix" loading="lazy">
+          <img src="/assets/range/caramel-coconut-chips.webp" alt="Caramel coconut chips" loading="lazy">
+          <img src="/assets/range/chocolate-coconut-chips.webp" alt="Chocolate coconut chips" loading="lazy">
+          <img src="/assets/range/honey-sesame-coconut-chips.webp" alt="Honey sesame coconut chips" loading="lazy">
+          <img src="/assets/range/sweetened-coconut-flakes.webp" alt="Sweetened coconut flakes" loading="lazy">
+        </div>
+        <figcaption><span>Mango</span><span>Pineapple</span><span>Coconut</span></figcaption>
+      </figure>
+      <div class="story-bottom">
+        <p class="story-step"><span id="story-step">Fresh fruit</span><span id="story-description">Mango, pineapple and coconut.</span></p>
+        <div class="story-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="builder" id="builder" aria-labelledby="builder-title">
+    <div class="builder-intro">
+      <div><p class="eyebrow">ReelFruit wholesale</p><h2 id="builder-title">Stock your shelf.</h2></div>
+      <p>Pick the packs you’d put on display and set your estimated carton quantities.</p>
+    </div>
+    <div class="workspace">
+      <div class="products" id="products"></div>
+      <aside class="summary" aria-labelledby="summary-title">
+        <div class="summary-head"><h3 id="summary-title">Your shelf</h3><span id="summary-total" aria-live="polite">0 cartons</span></div>
+        <div class="mini-shelf" aria-hidden="true"></div>
+        <p id="empty-shelf">Your shelf fills as you add products.</p>
+        <ul id="selection" class="selection" aria-label="Selected products"></ul>
+        <button class="button primary" type="button" id="open-quote" disabled>Request a wholesale quote</button>
+        <p class="note">Quantities are estimates. Pricing and minimums would be confirmed by ReelFruit.</p>
+      </aside>
+    </div>
+  </section>
+
+
+
+<section id="home-collection" class="home-collection" aria-labelledby="home-collection-title"><div class="store-shell"><div class="home-collection-head"><h2 id="home-collection-title">Explore the range.</h2><a class="button outline" href="/shop/">Browse all products</a></div><div class="store-grid"><article class="store-product" data-product="fruit-and-nut-mix" data-type="Mixes" data-price="1735">
+<a class="store-pack " href="/product/fruit-and-nut-mix/" tabindex="-1" aria-hidden="true"><img src="/assets/shop/fruit-and-nut-mix.webp" srcset="/assets/shop/fruit-and-nut-mix.webp 512w, /assets/shop/fruit-and-nut-mix-large.webp 1120w" sizes="(max-width: 620px) 44vw, 27vw" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
+<div class="store-product-info"><p class="eyebrow">Mixes</p><h2><a href="/product/fruit-and-nut-mix/">Fruit and nut mix</a></h2><p>₦1,735</p></div>
+</article><article class="store-product" data-product="sweetened-coconut-flakes" data-type="Coconut" data-price="1199">
+<a class="store-pack " href="/product/sweetened-coconut-flakes/" tabindex="-1" aria-hidden="true"><img src="/assets/shop/sweetened-coconut-flakes.webp" srcset="/assets/shop/sweetened-coconut-flakes.webp 512w, /assets/shop/sweetened-coconut-flakes-large.webp 1120w" sizes="(max-width: 620px) 44vw, 27vw" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
+<div class="store-product-info"><p class="eyebrow">Coconut</p><h2><a href="/product/sweetened-coconut-flakes/">Sweetened coconut flakes</a></h2><p>₦1,199</p></div>
+</article><article class="store-product" data-product="wholesome-combo" data-type="Combos" data-price="5500">
+<a class="store-pack " href="/product/wholesome-combo/" tabindex="-1" aria-hidden="true"><img src="/assets/shop/wholesome-combo.webp" srcset="/assets/shop/wholesome-combo.webp 512w, /assets/shop/wholesome-combo-large.webp 1120w" sizes="(max-width: 620px) 44vw, 27vw" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
+<div class="store-product-info"><p class="eyebrow">Combos</p><h2><a href="/product/wholesome-combo/">Wholesome combo</a></h2><p>₦5,500</p></div>
+</article></div></div></section>
+</main>
+<footer class="expanded-footer">
+<div><a class="wordmark" href="/" aria-label="ReelFruit home"><span>reel</span>fruit<span class="seed">.</span></a><p>Independent redesign concept by Apex Sync</p></div>
+<nav aria-label="Explore ReelFruit"><a href="/shop/">Shop the range</a><a href="/our-story/">Our story</a><a href="/blog/">Journal</a><a href="/#builder">Wholesale</a></nav>
+<nav aria-label="Help and policies"><a href="/contact-us/">Contact</a><a href="/faq/">FAQs</a><a href="/food-policy-statement/">Food policy</a><a href="/privacy/">Privacy</a><a href="/my-account/">Account</a></nav>
+<nav aria-label="ReelFruit updates"><a href="/newsletter/">Newsletter</a><a href="https://www.instagram.com/reelfruit/">Instagram</a><a href="https://www.linkedin.com/company/reelfruit/">LinkedIn</a><a href="https://reelfruit.com/">Official ReelFruit site</a></nav></footer>
+<dialog aria-labelledby="quote-title" id="quote">
+  <div class="dialog-title"><h2 id="quote-title">Wholesale quote</h2><button class="icon-button" id="close-quote" aria-label="Close quote" type="button">×</button></div>
+  <p class="note">Prototype preview. Use sample details for this request.</p>
+  <ul id="quote-selection" class="selection" aria-label="Assortment attached to the request"></ul>
+  <form id="quote-form">
+    <label>Shop name <input name="shop" required maxlength="100" autocomplete="organization"></label>
+    <label>City or delivery area <input name="city" required maxlength="100" autocomplete="address-level2"></label>
+    <label>Work email <input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+    <div class="dialog-actions"><button type="button" id="sample-details" class="text-button">Use sample details</button><button class="button primary" type="submit">Preview request</button></div>
+  </form>
+  <div id="quote-result" hidden>
+    <h3 tabindex="-1" id="result-title">Quote request prepared</h3>
+    <p id="request-contact"></p>
+    <p class="note">This is a demo. The request was never sent.</p>
+    <button class="button primary" id="finish-quote" type="button">Back to my shelf</button>
+  </div>
+</dialog>
+<template id="product-template">
+  <article class="product">
+    <div class="pack-area" aria-hidden="true">
+      <img class="pack-shot" alt="" width="118" height="182">
+      <img class="fruit-cut first-cut" alt="">
+      <img class="fruit-cut second-cut" alt="">
+    </div>
+    <div class="product-info"><h3></h3>
+      <button class="add" type="button"><span>Add to shelf</span><span aria-hidden="true">+</span></button>
+      <div class="quantity" hidden>
+        <button type="button" data-change="-1"><span aria-hidden="true">−</span></button>
+        <output></output>
+        <button type="button" data-change="1"><span aria-hidden="true">+</span></button>
+      </div>
+    </div>
+  </article>
+</template>
+</body>
+</html>
